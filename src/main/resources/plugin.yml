@@ -1,6 +1,6 @@
 name: ${project.name}
 description: ${project.description}
-main: org.retromc.templateplugin.TemplatePlugin
+main: net.fagz.amy.behta_bridge.Plugin
 version: ${project.version}
 authors:
   - JohnyMuffin

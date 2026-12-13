@@ -1,21 +1,24 @@
-package org.retromc.templateplugin;
+package net.fagz.amy.behta_bridge;
 
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginDescriptionFile;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.retromc.templateplugin.commands.TemplateTestCommand;
+
+import net.fagz.amy.behta_bridge.commands.TemplateTestCommand;
 
 import java.io.File;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public class TemplatePlugin extends JavaPlugin {
+public class Plugin extends JavaPlugin {
     private JavaPlugin plugin;
     private Logger log;
     private String pluginName;
     private PluginDescriptionFile pdf;
 
     private TemplateConfig configuration;
+    
+    public RemoteClient remote;
 
 
     @Override
@@ -33,8 +36,15 @@ public class TemplatePlugin extends JavaPlugin {
         getCommand("testcommand").setExecutor(new TemplateTestCommand(this));
 
         // Register the listeners
-        TemplateListener listener = new TemplateListener(this);
+        PluginListener listener = new PluginListener(this);
         getServer().getPluginManager().registerEvents(listener, this);
+        
+        remote = new RemoteClient(
+        		configuration.getConfigString("settings.remote.ip.value"),
+        		configuration.getConfigInteger("settings.remote.port.value")
+        );
+        
+        remote.connect();
 
         log.info("[" + pluginName + "] Is Loaded, Version: " + pdf.getVersion());
     }

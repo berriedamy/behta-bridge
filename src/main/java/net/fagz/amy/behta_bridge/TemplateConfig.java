@@ -1,4 +1,4 @@
-package org.retromc.templateplugin;
+package net.fagz.amy.behta_bridge;
 
 import org.bukkit.util.config.Configuration;
 import org.jetbrains.annotations.Nullable;
@@ -14,7 +14,7 @@ public class TemplateConfig extends Configuration {
     private final int configVersion = 1;
 
 
-    private TemplatePlugin plugin;
+    private Plugin plugin;
 
     /**
      * Constructs a new TemplateConfig instance.
@@ -22,7 +22,7 @@ public class TemplateConfig extends Configuration {
      * @param plugin     The plugin instance associated with this configuration.
      * @param configFile The configuration file to be managed.
      */
-    public TemplateConfig(TemplatePlugin plugin, File configFile) {
+    public TemplateConfig(Plugin plugin, File configFile) {
         super(configFile);
         this.plugin = plugin;
         this.reload();
@@ -44,24 +44,29 @@ public class TemplateConfig extends Configuration {
         generateConfigOption("config-version", configVersion);
 
         // Plugin options
-        generateConfigOption("settings.test-command.enabled.value", true);
-        generateConfigOption("settings.test-command.enabled.info", "Whether the test command is enabled."); // Informational comment
+        generateConfigOption("settings.remote.ip.value", "127.0.0.1");
+        generateConfigOption("settings.remote.ip.info", "the ip to connect to"); // Informational comment
 
-        generateConfigOption("settings.test-command.response.value", "This is the response sent to players when they execute the test command.");
-        generateConfigOption("settings.test-command.response.info", "The response sent to players when they execute the test command."); // Informational comment
-
-        generateConfigOption("settings.welcome-message.value", "Welcome to the server, %player%!");
-        generateConfigOption("settings.welcome-message.info", "The message sent to players when join the server."); // Informational comment
+        generateConfigOption("settings.remote.port.value", 5567);
+        generateConfigOption("settings.remote.port.info", "the port to connect to"); // Informational comment
+//        generateConfigOption("settings.test-command.enabled.value", true);
+//        generateConfigOption("settings.test-command.enabled.info", "Whether the test command is enabled."); // Informational comment
+//
+//        generateConfigOption("settings.test-command.response.value", "This is the response sent to players when they execute the test command.");
+//        generateConfigOption("settings.test-command.response.info", "The response sent to players when they execute the test command."); // Informational comment
+//
+//        generateConfigOption("settings.welcome-message.value", "Welcome to the server, %player%!");
+//        generateConfigOption("settings.welcome-message.info", "The message sent to players when join the server."); // Informational comment
     }
 
     private void convertToNewConfig() {
         // Convert old configuration keys to new keys
 
         // Convert from old config version 0 to new config version 1
-        if(this.getString("config-version") == null || Integer.valueOf(this.getString("config-version")) < 1) {
-            convertToNewAddress("settings.test-command-response.value", "settings.test-command.response.value", true);
-            convertToNewAddress("settings.test-command.enabled", "settings.test-command.enabled.value", true);
-        }
+//        if(this.getString("config-version") == null || Integer.valueOf(this.getString("config-version")) < 1) {
+//            convertToNewAddress("settings.test-command-response.value", "settings.test-command.response.value", true);
+//            convertToNewAddress("settings.test-command.enabled", "settings.test-command.enabled.value", true);
+//        }
     }
 
     /**

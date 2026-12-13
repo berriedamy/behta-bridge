@@ -1,19 +1,20 @@
-package org.retromc.templateplugin.commands;
+package net.fagz.amy.behta_bridge.commands;
 
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.retromc.templateplugin.TemplateConfig;
-import org.retromc.templateplugin.TemplatePlugin;
+
+import net.fagz.amy.behta_bridge.TemplateConfig;
+import net.fagz.amy.behta_bridge.Plugin;
 
 public class TemplateTestCommand implements CommandExecutor {
 
-    private final TemplatePlugin plugin;
+    private final Plugin plugin;
 
     private final TemplateConfig config;
 
-    public TemplateTestCommand(TemplatePlugin plugin) {
+    public TemplateTestCommand(Plugin plugin) {
         this.plugin = plugin;
         this.config = plugin.getConfig();
     }
